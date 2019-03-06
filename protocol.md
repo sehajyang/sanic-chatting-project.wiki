@@ -1,5 +1,3 @@
-## Data set 정리
-
 ~~~json
 {
     "sender_id" : "",
