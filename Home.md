@@ -13,7 +13,7 @@ Method : `GET`
 URL : `/`  
 
 ## Room
-Room List  
+#### Room List  
 Method: `GET`  
 URL : `/room`  
 
