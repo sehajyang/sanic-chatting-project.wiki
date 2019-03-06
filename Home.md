@@ -9,18 +9,18 @@
     * 방 나가기
 
 ## Main
-Method : `GET`
-URL : `/`
+Method : `GET`  
+URL : `/`  
 
 ## Room
-Room List
-Method: `GET`
-URL : `/room`
+Room List  
+Method: `GET`  
+URL : `/room`  
 
 ### 방 입장
-Method: `GET`
-URL : `/room/{room_no}`
-Query String Parameter : `id`
+Method: `GET`  
+URL : `/room/{room_no}`  
+Query String Parameter : `id`  
 
 ### 메세지 전송
 #### Request
@@ -43,9 +43,9 @@ Query String Parameter : `id`
     * CLO : 연결 종료
 
 ### 방 나가기
-Method : `GET`
-URL : `/leave`
-Query String : `id`
+Method : `GET`  
+URL : `/leave`  
+Query String : `id`  
 
 #### Request
 ##### Context
