@@ -31,7 +31,7 @@ Query String Parameter : `id`
 | receiver_id | receiver id |  받는 유저 id | True|
 | room_no | room no | 방 번호 | True|
 | seq   | *random string*| 순서보장을 위한 random string | True |
-| type   | *style string*| 메세지 타입 | True |
+| method   | *style string*| method | True |
 | message| *style string*| 메세지 | True |
 
 * type
@@ -55,7 +55,7 @@ Query String : `id`
 | receiver_id | receiver id |  받는 유저 id | False|
 | room_no | room no | 방 번호 | True|
 | seq   | *random string*| 순서보장을 위한 random string | False |
-| type   | *style string*| 메세지 타입 | True |
+| method   | *style string*| method | True |
 | message| *style string*| 메세지 | False |
 
 
