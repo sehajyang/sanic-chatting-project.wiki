@@ -20,28 +20,17 @@ URL : `/`
 Method: `GET`  
 URL : `/room`  
 
-### 방 입장(HTTP)
-Method: `GET`  
-URL : `/room/{room_no}`  
-Query String Params : `id`  
-
-#### request
-| key     | value    | description | required|
-|:--------|:--------:|:------------| :-------|
-| room_no | room no | 방 번호 | True|
-| method   | *style string*| method | True |
-
 ### 방 생성(HTTP)
 Method: `POST`  
 URL : `/room/{room_no}`
-
-#### Request
+#### request
 | key     | value    | description | required|
 |:--------|:--------:|:------------| :-------|
 | room_no | room no | 방 번호 | True |
 | method   | *style string*| method | True |
 
 ### 메세지 전송(WS)
+URL : `/room/{room_no}`
 #### request
 | key     | value    | description | required|
 |:--------|:--------:|:------------| :-------|
@@ -57,24 +46,10 @@ URL : `/room/{room_no}`
     * SC : Server > Client 메세지 전송
     * WIS : 귓속말 전송
 
-
-### 방 나가기(HTTP)
-Method : `GET`  
-URL : `/room/{room_no}/leave`  
-Query String Params : `id`  
-
-#### Request
-| key     | value    | description | required|
-|:--------|:--------:|:------------| :-------|
-| room_no | room no | 방 번호 | True |
-| method   | *style string*| method | True |
-
 ### 방 삭제(HTTP)
 Method : `DELETE`  
 URL : `/room/{room_no}`  
-Query String Params : `id`  
-
-#### request
+#### request (client > server)
 | key     | value    | description | required|
 |:--------|:--------:|:------------| :-------|
 | room_no | room no | 방 번호 | True|
@@ -82,14 +57,12 @@ Query String Params : `id`
 
 * room_status 
     * CREATE : 방 생성
-    * JOIN : 방 입장
     * ALIVE : 200
-    * LEAVE : 방 나가기
     * REMOVE : 방 삭제
     * ERROR : 방 에러
 
 ### 상태 정보(WS)
-#### request
+#### request (server > client)
 | key     | value    | description | required|
 |:--------|:--------:|:------------| :-------|
 | room_no | room no | 방 번호 | True|
