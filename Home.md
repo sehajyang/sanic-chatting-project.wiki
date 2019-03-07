@@ -27,7 +27,7 @@ URL : `/room/{room_no}`
 | key     | value    | description | required|
 |:--------|:--------:|:------------| :-------|
 | room_no | room no | 방 번호 | True |
-| method   | json | method | True |
+| method   | string | method | True |
 
 ### 메세지 전송(WS)
 URL : `/room/{room_no}`
