@@ -27,7 +27,7 @@ URL : `/room/{room_no}`
 | key     | value    | description | required|
 |:--------|:--------:|:------------| :-------|
 | room_no | room no | 방 번호 | True |
-| method   | *style string*| method | True |
+| method   | json | method | True |
 
 ### 메세지 전송(WS)
 URL : `/room/{room_no}`
@@ -37,8 +37,8 @@ URL : `/room/{room_no}`
 | receiver_id | receiver id |  받는 유저 id | True|
 | room_no | room no | 방 번호 | True|
 | seq   | *random string*| 구분을 위한 random string | True |
-| method   | *style string*| method | True |
-| message| *style string*| 메세지 | True |
+| method   | string | method | True |
+| message| string | 메세지 | True |
 
 * method
     * ALL : 전체 메세지 전송
@@ -53,7 +53,7 @@ URL : `/room/{room_no}`
 | key     | value    | description | required|
 |:--------|:--------:|:------------| :-------|
 | room_no | room no | 방 번호 | True|
-| room_status| *style string*| 방 상태 | True | 
+| room_status| string| 방 상태 | True | 
 
 * room_status 
     * CREATE : 방 생성
@@ -66,4 +66,4 @@ URL : `/room/{room_no}`
 | key     | value    | description | required|
 |:--------|:--------:|:------------| :-------|
 | room_no | room no | 방 번호 | True|
-| room_status| *style string*| 방 상태 | True | 
+| room_status| string| 방 상태 | True | 
