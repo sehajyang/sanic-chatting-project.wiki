@@ -27,7 +27,13 @@ URL : `/room/{room_no}`
 | key     | value    | description | required|
 |:--------|:--------:|:------------| :-------|
 | room_no | room no | 방 번호 | True |
-| method   | string | method | True |
+| room_status   | string | method | True |
+
+* room_status 
+    * CREATE : 방 생성
+    * ALIVE : 200
+    * REMOVE : 방 삭제
+    * ERROR : 방 에러
 
 ### 메세지 전송(WS)
 URL : `/room/{room_no}`
