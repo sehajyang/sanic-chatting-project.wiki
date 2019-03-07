@@ -47,7 +47,7 @@ URL : `/room/{room_no}`
 |:--------|:--------:|:------------| :-------|
 | receiver_id | receiver id |  받는 유저 id | True|
 | room_no | room no | 방 번호 | True|
-| seq   | *random string*| 순서보장을 위한 random string | True |
+| seq   | *random string*| 구분을 위한 random string | True |
 | method   | *style string*| method | True |
 | message| *style string*| 메세지 | True |
 
