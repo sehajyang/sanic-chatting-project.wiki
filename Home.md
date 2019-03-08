@@ -1,16 +1,5 @@
 # Sanic Chat Web Project
 
-* Main
-* Room
-    * 방 입장
-    * 방 생성
-    * 메세지 전송
-        * 전체 유저에게 메세지 전송
-        * 특정 유저에게 메세지 전송
-    * 방 나가기
-    * 방 삭제
-    * 방 상태 정보
-
 ## Main
 Method : `GET`  
 URL : `/`  
@@ -21,55 +10,70 @@ Method: `GET`
 URL : `/room`  
 
 ### 방 생성(HTTP)
+#### Room_create
 Method: `POST`  
 URL : `/room/{room_no}`
-#### request
+
+### 방 주인이 방 삭제(HTTP)
+#### Room_del
+Method : `DELETE`  
+URL : `/room/{room_no}`
+
+### 방 안의 유저 조회(WS)
+### Room_user_list
+#### request (client > server)
 | key     | value    | description | required|
 |:--------|:--------:|:------------| :-------|
-| room_no | room no | 방 번호 | True |
-| room_status   | string | method | True |
-
-* room_status 
-    * CREATE : 방 생성
-    * ALIVE : 200
-    * REMOVE : 방 삭제
-    * ERROR : 방 에러
+| seq   | *random string*| 구분을 위한 random string | True |
+| query   | query | 전체 유저 조회 query | True |
 
 ### 메세지 전송(WS)
+#### Send
 URL : `/room/{room_no}`
-#### request
+
+#### request (client > server)
 | key     | value    | description | required|
 |:--------|:--------:|:------------| :-------|
 | receiver_id | receiver id |  받는 유저 id | True|
-| room_no | room no | 방 번호 | True|
+| seq   | *random string*| 구분을 위한 random string | True |
+| method   | string | method | True |
+| message| string | 메세지 | True |
+
+#### response (server > client)
+| key     | value    | description | required|
+|:--------|:--------:|:------------| :-------|
+| send_id | send_id |  보낸 유저 id | True |
 | seq   | *random string*| 구분을 위한 random string | True |
 | method   | string | method | True |
 | message| string | 메세지 | True |
 
 * method
     * ALL : 전체 메세지 전송
-    * CS : Client > Server 메세지 전송
-    * SC : Server > Client 메세지 전송
     * WIS : 귓속말 전송
 
-### 방 삭제(HTTP)
-Method : `DELETE`  
-URL : `/room/{room_no}`  
-#### request (client > server)
-| key     | value    | description | required|
-|:--------|:--------:|:------------| :-------|
-| room_no | room no | 방 번호 | True|
-| room_status| string| 방 상태 | True | 
 
-* room_status 
-    * CREATE : 방 생성
-    * ALIVE : 200
-    * REMOVE : 방 삭제
-    * ERROR : 방 에러
-
-### 상태 정보(WS)
+### 삭제된 방에 연결되어있던 유저(WS)
+#### Send_room_del
 #### request (server > client)
 | key     | value    | description | required|
 |:--------|:--------:|:------------| :-------|
 | room_no | room no | 방 번호 | True|
-| room_status| string| 방 상태 | True | 
+| room_status| DEL | 방 상태 | True | 
+| alert | alert_message | 알림 메세지 | True | 
+| redirect | url | 방 선택화면 url | True |
+
+* room_status 
+    * DEL : 방 삭제 
+
+### 방 오류일 경우(WS)
+#### Send_room_error
+#### request (server > client)
+| key     | value    | description | required|
+|:--------|:--------:|:------------| :-------|
+| room_no | room no | 방 번호 | True|
+| room_status| ERROR | 방 상태 | True | 
+| alert | alert_message | 알림 메세지 | True | 
+| redirect | url | 방 선택화면 url | True |
+
+* room_status 
+    * ERROR : 방 오류 
