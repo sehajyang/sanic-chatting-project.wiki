@@ -9,6 +9,14 @@ URL : `/`
 Method: `GET`  
 URL : `/room`  
 
+### 방 입장(HTTP)
+#### Room_join
+Method: `GET`  
+URL : `/room/{room_no}`
+
+* 방에 참가중인 회원 목록 조회(WS)
+* 최근까지 발생했던 누락된 메세지들 조회
+
 ### 방 생성(HTTP)
 #### Room_create
 Method: `POST`  
