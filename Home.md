@@ -14,7 +14,7 @@ URL : `/room`
 Method: `GET`  
 URL : `/room/{room_no}`
 
-* 방에 참가중인 회원 목록 조회(WS)
+* [방에 참가중인 회원 목록 조회(WS)](https://github.com/sehajyang/sanic-toy-project/wiki#%EB%B0%A9-%EC%95%88%EC%9D%98-%EC%9C%A0%EC%A0%80-%EC%A1%B0%ED%9A%8Cws)
 * 최근까지 발생했던 누락된 메세지들 조회
 
 ### 방 생성(HTTP)
