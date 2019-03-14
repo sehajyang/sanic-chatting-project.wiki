@@ -12,7 +12,7 @@ URL : `/room`
 ### 방 생성(HTTP)
 #### Room_create
 Method: `POST`  
-URL : `/room/{room_no}/users`
+URL : `/room/{room_no}`
 
 ### 방 주인이 방 삭제(HTTP)
 #### Room_del
