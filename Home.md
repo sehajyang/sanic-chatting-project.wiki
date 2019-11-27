@@ -10,23 +10,23 @@ Method: `GET`
 URL : `/lobby`  
 
 ### Create Room(HTTP)
-#### Room_create
+#### room_create
 Method: `POST`  
 URL : `/room/{room_no}`
 
 ### Delete Room(HTTP)
-#### Room_del
+#### room_del
 Method : `DELETE`  
 URL : `/room/{room_no}`
 
 ### Enter Room(WS)
-#### Room_join 
+#### room_join 
 URL : `/room/{room_no}`
 
 * [Get user participating in server (WS)](https://github.com/sehajyang/sanic-toy-project/wiki#%EB%B0%A9-%EC%95%88%EC%9D%98-%EC%9C%A0%EC%A0%80-%EC%A1%B0%ED%9A%8Cws)
 
 ### Get user participating in room(WS)
-### Room_user_list
+### room_user_list
 #### request (client > server)
 | key     | value    | description | required|
 |:--------|:--------:|:------------| :-------|
@@ -34,7 +34,7 @@ URL : `/room/{room_no}`
 | query   | query | get all users query | True |
 
 ### Sending message to room(WS)
-#### Send
+#### send
 URL : `/room/{room_no}`
 
 #### request (client > server)
@@ -50,7 +50,7 @@ URL : `/room/{room_no}`
 | message| string | message| True |
 
 ### Sending message to user(whisper)(WS)
-#### Send
+#### send
 URL : `/user/{room_no}`
 
 #### request (client > server)
@@ -67,7 +67,7 @@ URL : `/user/{room_no}`
 
 
 ### User participating when room was deleted(WS)
-#### Send_room_del
+#### send_room_del
 #### request (server > client)
 | key     | value    | description | required|
 |:--------|:--------:|:------------| :-------|
@@ -80,7 +80,7 @@ URL : `/user/{room_no}`
     * DEL : delete room 
 
 ### When an error occurs in the room(WS)
-#### Send_room_error
+#### send_room_error
 #### request (server > client)
 | key     | value    | description | required|
 |:--------|:--------:|:------------| :-------|
