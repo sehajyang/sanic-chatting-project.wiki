@@ -41,7 +41,7 @@ URL : `/room/{room_no}`
 | key     | value    | description | required|
 |:--------|:--------:|:------------| :-------|
 | seq   | *random string*| random string for message classification | True |
-| message| string | 메세지 | True |
+| message| string | message | True |
 
 #### response (server > client)
 | key     | value    | description | required|
@@ -57,7 +57,7 @@ URL : `/user/{room_no}`
 | key     | value    | description | required|
 |:--------|:--------:|:------------| :-------|
 | seq   | *random string*| random string for message classification | True |
-| message| string | 메세지 | True |
+| message| string | message | True |
 
 #### response (server > client)
 | key     | value    | description | required|
